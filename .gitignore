@@ -1,0 +1,16 @@
+target/
+node_modules/
+.env
+*.log
+__pycache__/
+*.py[cod]
+.data/
+data/
+*.sqlite
+*.sqlite3
+*.db
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+data/.data_encryption_key
