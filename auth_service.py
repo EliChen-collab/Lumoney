@@ -31,8 +31,8 @@ def validate_production_config():
         raise RuntimeError("Production requires exact HTTPS APP_ORIGINS.")
     if os.getenv("COOKIE_SECURE", "true").lower() not in {"1","true","yes"}:
         raise RuntimeError("Production requires Secure session cookies.")
-    if not os.getenv("SMTP_HOST") or not os.getenv("SMTP_FROM") or not os.getenv("PUBLIC_APP_URL", "").startswith("https://") or os.getenv("SMTP_STARTTLS", "true").lower() not in {"1","true","yes"}:
-        raise RuntimeError("Production requires an HTTPS public URL and configured SMTP delivery for account verification and password recovery.")
+    if not (os.getenv("BREVO_API_KEY") or os.getenv("SMTP_HOST")) or not (os.getenv("EMAIL_FROM") or os.getenv("SMTP_FROM")) or not os.getenv("PUBLIC_APP_URL", "").startswith("https://"):
+        raise RuntimeError("Production requires an HTTPS public URL, a verified email sender, and configured email delivery (Brevo API or SMTP).")
     from data_encryption import _key
     _key()
 
